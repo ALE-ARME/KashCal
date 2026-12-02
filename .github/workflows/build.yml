@@ -1,8 +1,11 @@
 name: Build
 
 on:
+  push:
+    branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+  workflow_dispatch:
 
 permissions: read-all
 
@@ -33,6 +36,13 @@ jobs:
 
     - name: Build debug APK
       run: ./gradlew assembleDebug --no-daemon
+
+    - name: Upload debug APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: kashcal-debug-apk
+        path: app/build/outputs/apk/debug/*.apk
+        retention-days: 30
 
     - name: Run unit tests
       run: ./gradlew testDebugUnitTest :icaldav-core:test :vcard-core:test --continue --no-daemon
