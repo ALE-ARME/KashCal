@@ -305,6 +305,7 @@ class ReminderArmingWindowTest {
             mockk<DeviceCalendarReminderScheduler>(relaxed = true),
             mockk<WidgetUpdateManager>(relaxed = true),
             mockk<DeviceCalendarChangeWatcher>(relaxed = true),
+            mockk(relaxed = true),
         ).rescheduleReminders()
 
         assertEquals(

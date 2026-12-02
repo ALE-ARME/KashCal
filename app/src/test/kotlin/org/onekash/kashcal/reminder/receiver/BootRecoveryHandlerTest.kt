@@ -15,6 +15,7 @@ import org.junit.Before
 import org.junit.Test
 import org.onekash.kashcal.reminder.device.DeviceCalendarChangeWatcher
 import org.onekash.kashcal.reminder.device.DeviceCalendarReminderScheduler
+import org.onekash.kashcal.reminder.notification.ReminderNotificationManager
 import org.onekash.kashcal.reminder.scheduler.ReminderScheduler
 import org.onekash.kashcal.widget.WidgetUpdateManager
 
@@ -30,6 +31,7 @@ class BootRecoveryHandlerTest {
     private lateinit var deviceCalendarReminderScheduler: DeviceCalendarReminderScheduler
     private lateinit var widgetUpdateManager: WidgetUpdateManager
     private lateinit var changeWatcher: DeviceCalendarChangeWatcher
+    private lateinit var notificationManager: ReminderNotificationManager
     private lateinit var handler: BootRecoveryHandler
 
     @Before
@@ -43,11 +45,13 @@ class BootRecoveryHandlerTest {
         widgetUpdateManager = mockk(relaxed = true)
         // Side-effect collaborator (schedules or cancels a job), so relaxed is allowed.
         changeWatcher = mockk(relaxed = true)
+        notificationManager = mockk(relaxed = true)
         handler = BootRecoveryHandler(
             reminderScheduler,
             deviceCalendarReminderScheduler,
             widgetUpdateManager,
             changeWatcher,
+            notificationManager,
         )
     }
 
@@ -60,6 +64,7 @@ class BootRecoveryHandlerTest {
     fun `rescheduleReminders calls rescheduleAllPending`() = runTest {
         handler.rescheduleReminders()
 
+        coVerify { reminderScheduler.fireMissedTodayAllDayReminders(notificationManager) }
         coVerify { reminderScheduler.rescheduleAllPending() }
     }
 
