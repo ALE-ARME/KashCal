@@ -986,12 +986,12 @@ class ReminderScheduler @Inject constructor(
                 continue
             }
             if (isCalendarMutedForReminder(reminder)) {
-                scheduledRemindersDao.markAsFired(reminder.id, now)
+                markAsFired(reminder.id)
                 continue
             }
-            scheduledRemindersDao.markAsFired(reminder.id, now)
+            markAsFired(reminder.id)
             notificationManager.showNotification(reminder)
-            Log.d(TAG, "Fired missed today all-day reminder ${reminder.id} for event ${reminder.eventId.maskEventId()}")
+            Log.d(TAG, "Fired missed today all-day reminder ${reminder.id} for event ${reminder.eventId}")
         }
     }
 
