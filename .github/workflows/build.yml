@@ -31,12 +31,24 @@ jobs:
         distribution: 'temurin'
         cache: gradle
 
-    - name: Build debug APK
-      run: ./gradlew assembleDebug --no-daemon
+    - name: Generate temporary signing keystore
+      run: |
+        keytool -genkeypair -v -keystore app/release.keystore -alias kashcal \
+          -keyalg RSA -keysize 2048 -validity 10000 \
+          -storepass android -keypass android \
+          -dname "CN=KashCal, OU=Fork, O=Local, L=Local, ST=Local, C=IT"
 
-    - name: Upload debug APK
+    - name: Build release APK
+      env:
+        KEYSTORE_FILE: release.keystore
+        KEYSTORE_PASSWORD: android
+        KEY_ALIAS: kashcal
+        KEY_PASSWORD: android
+      run: ./gradlew assembleRelease --no-daemon
+
+    - name: Upload release APK
       uses: actions/upload-artifact@v4
       with:
-        name: kashcal-debug-apk
-        path: app/build/outputs/apk/debug/*.apk
+        name: kashcal-release-apk
+        path: app/build/outputs/apk/release/*.apk
         retention-days: 30
