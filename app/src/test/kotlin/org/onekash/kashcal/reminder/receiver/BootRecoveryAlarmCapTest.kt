@@ -50,7 +50,7 @@ class BootRecoveryAlarmCapTest {
         deviceScheduler = mockk()
         coJustRun { deviceScheduler.scheduleNextReminder() }
 
-        handler = BootRecoveryHandler(reminderScheduler, deviceScheduler, WidgetUpdateManager(context), mockk<DeviceCalendarChangeWatcher>(relaxed = true))
+        handler = BootRecoveryHandler(reminderScheduler, deviceScheduler, WidgetUpdateManager(context), mockk<DeviceCalendarChangeWatcher>(relaxed = true), mockk(relaxed = true))
     }
 
     @Test
